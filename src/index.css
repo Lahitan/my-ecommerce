@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@100..900&display=swap');
+@import 'tailwindcss';
+
+body {
+  font-family: 'Kumbh Sans', sans-serif;
+}
+
+.nav-underline {
+  position: relative;
+  cursor: pointer;
+}
+
+.nav-underline::after {
+  content: '';
+  display: block;
+  height: 4px;
+  background-color: #f97316; /* Tailwind orange-500 */
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+  position: absolute;
+  left: 0;
+  top: calc(100% + 20px);
+}
+
+.nav-underline:hover::after {
+  transform: scaleX(1);
+}
+
+.letter-space {
+  letter-spacing: 5px;
+}
+
+.word-space {
+  word-spacing: 8px;
+}
+
+/* thumbnail container */
+.thumb {
+  position: relative;
+  display: inline-block;
+  border-radius: 12px;
+  overflow: hidden; /* clips the overlay to the rounded corners */
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* make the image fill and avoid tiny gaps */
+.thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* the light orange overlay */
+.thumb::after {
+  content: '';
+  position: absolute;
+  inset: 0; /* top:0; right:0; bottom:0; left:0 */
+  background: rgba(252, 233, 220, 0.822); /* orange-500 @ ~18% */
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none; /* overlay won't block clicks */
+}
+
+/* hover state */
+.thumb:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 0 2px #f97316 inset; /* looks like a border without layout shift */
+  cursor: pointer;
+}
+.thumb:hover::after {
+  opacity: 1;
+}
